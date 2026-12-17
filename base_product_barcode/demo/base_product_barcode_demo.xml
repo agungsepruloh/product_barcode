@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+        <record id="demo_barcode_ean_product" model="product.product">
+            <field name="name">Barcode Demo Cordless Scanner</field>
+            <field name="categ_id" ref="product.product_category_all"/>
+            <field name="standard_price">90.0</field>
+            <field name="list_price">125.0</field>
+            <field name="detailed_type">consu</field>
+            <field name="uom_id" ref="uom.product_uom_unit"/>
+            <field name="uom_po_id" ref="uom.product_uom_unit"/>
+            <field name="default_code">BC-EAN-001</field>
+            <field name="barcode">5901234123457</field>
+        </record>
+
+        <record id="demo_barcode_short_product" model="product.product">
+            <field name="name">Barcode Demo Spare Label Roll</field>
+            <field name="categ_id" ref="product.product_category_all"/>
+            <field name="standard_price">9.5</field>
+            <field name="list_price">15.0</field>
+            <field name="detailed_type">consu</field>
+            <field name="uom_id" ref="uom.product_uom_unit"/>
+            <field name="uom_po_id" ref="uom.product_uom_unit"/>
+            <field name="default_code">BC-SHORT-002</field>
+            <field name="barcode">00012345</field>
+        </record>
+
+        <record id="demo_barcode_alnum_product" model="product.product">
+            <field name="name">Barcode Demo Service Kit</field>
+            <field name="categ_id" ref="product.product_category_all"/>
+            <field name="standard_price">25.0</field>
+            <field name="list_price">42.5</field>
+            <field name="detailed_type">consu</field>
+            <field name="uom_id" ref="uom.product_uom_unit"/>
+            <field name="uom_po_id" ref="uom.product_uom_unit"/>
+            <field name="default_code">BC-ALNUM-003</field>
+            <field name="barcode">SC-2024-0007</field>
+        </record>
+
+        <record id="demo_barcode_empty_product" model="product.product">
+            <field name="name">Barcode Demo Unlabeled Sample</field>
+            <field name="categ_id" ref="product.product_category_all"/>
+            <field name="standard_price">5.0</field>
+            <field name="list_price">10.0</field>
+            <field name="detailed_type">consu</field>
+            <field name="uom_id" ref="uom.product_uom_unit"/>
+            <field name="uom_po_id" ref="uom.product_uom_unit"/>
+            <field name="default_code">BC-EMPTY-004</field>
+        </record>
+    </data>
+</odoo>

@@ -22,12 +22,14 @@
     'version': '17.0.1.1.0',
 
     # any module necessary for this one to work correctly
-    'depends': ['base'],
+    'depends': ['base', 'product'],
 
     # always loaded
     'data': [],
 
     # only loaded in demonstration mode
-    'demo': [],
+    'demo': [
+        'demo/base_product_barcode_demo.xml',
+    ],
     'images': ['static/description/banner.gif'],
 }
