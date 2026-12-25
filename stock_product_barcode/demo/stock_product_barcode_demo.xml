@@ -1,0 +1,96 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+        <!-- incoming receipt: product_id set, barcode filled from the product -->
+        <record id="demo_picking_in_barcode_from_product" model="stock.picking">
+            <field name="picking_type_id" ref="stock.picking_type_in"/>
+            <field name="partner_id" ref="base.res_partner_1"/>
+            <field name="origin">DEMO-BC-IN-001</field>
+            <field name="scheduled_date">2024-03-01 09:00:00</field>
+            <field name="location_id" ref="stock.stock_location_suppliers"/>
+            <field name="location_dest_id" ref="stock.stock_location_stock"/>
+            <field name="move_ids" model="stock.move" eval="[(0, 0, {
+                'name': 'Barcode Demo Cordless Scanner',
+                'product_id': ref('base_product_barcode.demo_barcode_ean_product'),
+                'product_uom': ref('uom.product_uom_unit'),
+                'product_uom_qty': 5.0,
+                'picking_type_id': ref('stock.picking_type_in'),
+                'location_id': ref('stock.stock_location_suppliers'),
+                'location_dest_id': ref('stock.stock_location_stock')})]"/>
+        </record>
+
+        <!-- second path: barcode scanned without a product, product resolved from barcode -->
+        <record id="demo_picking_in_barcode_lookup" model="stock.picking">
+            <field name="picking_type_id" ref="stock.picking_type_in"/>
+            <field name="partner_id" ref="base.res_partner_2"/>
+            <field name="origin">DEMO-BC-IN-002</field>
+            <field name="scheduled_date">2024-03-02 10:00:00</field>
+            <field name="location_id" ref="stock.stock_location_suppliers"/>
+            <field name="location_dest_id" ref="stock.stock_location_stock"/>
+            <field name="move_ids" model="stock.move" eval="[(0, 0, {
+                'name': 'Barcode Demo Service Kit',
+                'product_barcode': 'SC-2024-0007',
+                'product_uom': ref('uom.product_uom_unit'),
+                'product_uom_qty': 3.0,
+                'picking_type_id': ref('stock.picking_type_in'),
+                'location_id': ref('stock.stock_location_suppliers'),
+                'location_dest_id': ref('stock.stock_location_stock')})]"/>
+        </record>
+
+        <!-- delivery with mixed moves: product_id, scanned barcode, standard and unlabeled products -->
+        <record id="demo_picking_out_barcode_mixed" model="stock.picking">
+            <field name="picking_type_id" ref="stock.picking_type_out"/>
+            <field name="partner_id" ref="base.res_partner_3"/>
+            <field name="origin">DEMO-BC-OUT-001</field>
+            <field name="scheduled_date">2024-03-03 11:00:00</field>
+            <field name="location_id" ref="stock.stock_location_stock"/>
+            <field name="location_dest_id" ref="stock.stock_location_customers"/>
+            <field name="move_ids" model="stock.move" eval="[
+                (0, 0, {
+                    'name': 'Barcode Demo Spare Label Roll',
+                    'product_id': ref('base_product_barcode.demo_barcode_short_product'),
+                    'product_uom': ref('uom.product_uom_unit'),
+                    'product_uom_qty': 4.0,
+                    'picking_type_id': ref('stock.picking_type_out'),
+                    'location_id': ref('stock.stock_location_stock'),
+                    'location_dest_id': ref('stock.stock_location_customers')}),
+                (0, 0, {
+                    'name': 'Barcode Demo Cordless Scanner',
+                    'product_barcode': '5901234123457',
+                    'product_uom': ref('uom.product_uom_unit'),
+                    'product_uom_qty': 1.0,
+                    'picking_type_id': ref('stock.picking_type_out'),
+                    'location_id': ref('stock.stock_location_stock'),
+                    'location_dest_id': ref('stock.stock_location_customers')}),
+                (0, 0, {
+                    'name': 'Office Chair',
+                    'product_id': ref('product.product_delivery_01'),
+                    'product_uom': ref('uom.product_uom_unit'),
+                    'product_uom_qty': 2.0,
+                    'picking_type_id': ref('stock.picking_type_out'),
+                    'location_id': ref('stock.stock_location_stock'),
+                    'location_dest_id': ref('stock.stock_location_customers')}),
+                (0, 0, {
+                    'name': 'Barcode Demo Unlabeled Sample',
+                    'product_id': ref('base_product_barcode.demo_barcode_empty_product'),
+                    'product_uom': ref('uom.product_uom_unit'),
+                    'product_uom_qty': 1.0,
+                    'picking_type_id': ref('stock.picking_type_out'),
+                    'location_id': ref('stock.stock_location_stock'),
+                    'location_dest_id': ref('stock.stock_location_customers')})
+            ]"/>
+        </record>
+
+        <!-- boundary: picking without any move line -->
+        <record id="demo_picking_out_barcode_empty" model="stock.picking">
+            <field name="picking_type_id" ref="stock.picking_type_out"/>
+            <field name="partner_id" ref="base.res_partner_4"/>
+            <field name="origin">DEMO-BC-OUT-EMPTY</field>
+            <field name="scheduled_date">2024-03-04 12:00:00</field>
+            <field name="location_id" ref="stock.stock_location_stock"/>
+            <field name="location_dest_id" ref="stock.stock_location_customers"/>
+        </record>
+
+        <function model="stock.picking" name="action_confirm" eval="[[ref('demo_picking_in_barcode_from_product'), ref('demo_picking_out_barcode_mixed')]]"/>
+    </data>
+</odoo>
