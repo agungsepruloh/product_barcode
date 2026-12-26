@@ -1,0 +1,93 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+        <!-- normal case: product_id set, barcode filled from the product -->
+        <record id="demo_po_barcode_from_product" model="purchase.order">
+            <field name="partner_id" ref="base.res_partner_1"/>
+            <field name="user_id" ref="base.user_admin"/>
+            <field name="date_order">2024-03-01 09:00:00</field>
+            <field name="order_line" model="purchase.order.line" eval="[(0, 0, {
+                'product_id': ref('base_product_barcode.demo_barcode_ean_product'),
+                'name': 'Barcode Demo Cordless Scanner',
+                'product_qty': 5.0,
+                'product_uom': ref('uom.product_uom_unit'),
+                'price_unit': 90.0,
+                'date_planned': '2024-03-08 09:00:00'})]"/>
+        </record>
+
+        <!-- second path: barcode scanned without a product, sent state -->
+        <record id="demo_po_barcode_lookup" model="purchase.order">
+            <field name="partner_id" ref="base.res_partner_2"/>
+            <field name="user_id" ref="base.user_admin"/>
+            <field name="date_order">2024-03-02 10:00:00</field>
+            <field name="state">sent</field>
+            <field name="order_line" model="purchase.order.line" eval="[(0, 0, {
+                'product_barcode': 'SC-2024-0007',
+                'name': 'Barcode Demo Service Kit',
+                'product_qty': 3.0,
+                'product_uom': ref('uom.product_uom_unit'),
+                'price_unit': 25.0,
+                'date_planned': '2024-03-09 10:00:00'})]"/>
+        </record>
+
+        <!-- mixed lines: product_id, scanned barcode and standard product without barcode -->
+        <record id="demo_po_barcode_mixed" model="purchase.order">
+            <field name="partner_id" ref="base.res_partner_4"/>
+            <field name="user_id" ref="base.user_admin"/>
+            <field name="date_order">2024-03-03 11:00:00</field>
+            <field name="order_line" model="purchase.order.line" eval="[
+                (0, 0, {
+                    'product_id': ref('base_product_barcode.demo_barcode_short_product'),
+                    'name': 'Barcode Demo Spare Label Roll',
+                    'product_qty': 10.0,
+                    'product_uom': ref('uom.product_uom_unit'),
+                    'price_unit': 9.5,
+                    'date_planned': '2024-03-10 11:00:00'}),
+                (0, 0, {
+                    'product_barcode': '5901234123457',
+                    'name': 'Barcode Demo Cordless Scanner',
+                    'product_qty': 1.0,
+                    'product_uom': ref('uom.product_uom_unit'),
+                    'price_unit': 90.0,
+                    'date_planned': '2024-03-10 11:00:00'}),
+                (0, 0, {
+                    'product_id': ref('product.product_delivery_01'),
+                    'name': 'Office Chair',
+                    'product_qty': 2.0,
+                    'product_uom': ref('uom.product_uom_unit'),
+                    'price_unit': 55.0,
+                    'date_planned': '2024-03-10 11:00:00'})
+            ]"/>
+        </record>
+
+        <!-- edge case: product without barcode, order line barcode stays empty -->
+        <record id="demo_po_barcode_edge_unlabeled" model="purchase.order">
+            <field name="partner_id" ref="base.res_partner_3"/>
+            <field name="user_id" ref="base.user_admin"/>
+            <field name="date_order">2024-03-04 12:00:00</field>
+            <field name="order_line" model="purchase.order.line" eval="[(0, 0, {
+                'product_id': ref('base_product_barcode.demo_barcode_empty_product'),
+                'name': 'Barcode Demo Unlabeled Sample',
+                'product_qty': 4.0,
+                'product_uom': ref('uom.product_uom_unit'),
+                'price_unit': 5.0,
+                'date_planned': '2024-03-11 12:00:00'})]"/>
+        </record>
+
+        <!-- confirmed purchase order exercising the confirmed state branch -->
+        <record id="demo_po_barcode_confirmed" model="purchase.order">
+            <field name="partner_id" ref="base.res_partner_1"/>
+            <field name="user_id" ref="base.user_admin"/>
+            <field name="date_order">2024-03-05 13:00:00</field>
+            <field name="order_line" model="purchase.order.line" eval="[(0, 0, {
+                'product_id': ref('base_product_barcode.demo_barcode_alnum_product'),
+                'name': 'Barcode Demo Service Kit',
+                'product_qty': 2.0,
+                'product_uom': ref('uom.product_uom_unit'),
+                'price_unit': 25.0,
+                'date_planned': '2024-03-12 13:00:00'})]"/>
+        </record>
+
+        <function model="purchase.order" name="button_confirm" eval="[[ref('demo_po_barcode_confirmed')]]"/>
+    </data>
+</odoo>

@@ -1,0 +1,70 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+        <!-- normal case: product_id set, barcode filled from the product -->
+        <record id="demo_invoice_barcode_from_product" model="account.move">
+            <field name="move_type">out_invoice</field>
+            <field name="partner_id" ref="base.res_partner_1"/>
+            <field name="invoice_date">2024-02-01</field>
+            <field name="date">2024-02-01</field>
+            <field name="invoice_date_due">2024-03-02</field>
+            <field name="invoice_line_ids" eval="[(0, 0, {
+                'product_id': ref('base_product_barcode.demo_barcode_ean_product'),
+                'quantity': 2.0,
+                'price_unit': 125.0})]"/>
+        </record>
+
+        <!-- second path: barcode scanned without a product, product resolved from barcode -->
+        <record id="demo_invoice_barcode_lookup" model="account.move">
+            <field name="move_type">out_invoice</field>
+            <field name="partner_id" ref="base.res_partner_2"/>
+            <field name="invoice_date">2024-02-02</field>
+            <field name="date">2024-02-02</field>
+            <field name="invoice_date_due">2024-03-03</field>
+            <field name="invoice_line_ids" eval="[(0, 0, {
+                'product_barcode': 'SC-2024-0007',
+                'quantity': 1.0,
+                'price_unit': 42.5})]"/>
+        </record>
+
+        <!-- edge case: product without barcode, order line barcode stays empty -->
+        <record id="demo_invoice_barcode_edge_unlabeled" model="account.move">
+            <field name="move_type">out_invoice</field>
+            <field name="partner_id" ref="base.res_partner_3"/>
+            <field name="invoice_date">2024-02-03</field>
+            <field name="date">2024-02-03</field>
+            <field name="invoice_date_due">2024-03-04</field>
+            <field name="invoice_line_ids" eval="[(0, 0, {
+                'product_id': ref('base_product_barcode.demo_barcode_empty_product'),
+                'quantity': 3.0,
+                'price_unit': 10.0})]"/>
+        </record>
+
+        <!-- vendor bill mixing section line, product_id, scanned barcode and unlabeled product -->
+        <record id="demo_invoice_barcode_mixed" model="account.move">
+            <field name="move_type">in_invoice</field>
+            <field name="partner_id" ref="base.res_partner_4"/>
+            <field name="ref">BILL-BC-001</field>
+            <field name="invoice_date">2024-02-10</field>
+            <field name="date">2024-02-10</field>
+            <field name="invoice_date_due">2024-03-11</field>
+            <field name="invoice_line_ids" eval="[
+                (0, 0, {'display_type': 'line_section', 'name': 'Barcode scanned items'}),
+                (0, 0, {
+                    'product_id': ref('base_product_barcode.demo_barcode_short_product'),
+                    'quantity': 10.0,
+                    'price_unit': 15.0}),
+                (0, 0, {
+                    'product_barcode': '5901234123457',
+                    'quantity': 1.0,
+                    'price_unit': 125.0}),
+                (0, 0, {
+                    'product_id': ref('product.product_delivery_01'),
+                    'quantity': 2.0,
+                    'price_unit': 70.0})
+            ]"/>
+        </record>
+
+        <function model="account.move" name="action_post" eval="[[ref('demo_invoice_barcode_from_product'), ref('demo_invoice_barcode_mixed')]]"/>
+    </data>
+</odoo>

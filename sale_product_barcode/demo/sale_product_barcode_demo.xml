@@ -1,0 +1,74 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+        <!-- normal quotation: product_id set, barcode filled from the product -->
+        <record id="demo_so_barcode_from_product" model="sale.order">
+            <field name="partner_id" ref="base.res_partner_1"/>
+            <field name="date_order">2024-02-01 09:00:00</field>
+            <field name="order_line" model="sale.order.line" eval="[(0, 0, {
+                'product_id': ref('base_product_barcode.demo_barcode_ean_product'),
+                'product_uom_qty': 2.0,
+                'price_unit': 125.0})]"/>
+        </record>
+
+        <!-- second path: barcode scanned without a product, product resolved from barcode -->
+        <record id="demo_so_barcode_lookup" model="sale.order">
+            <field name="partner_id" ref="base.res_partner_2"/>
+            <field name="date_order">2024-02-02 10:00:00</field>
+            <field name="order_line" model="sale.order.line" eval="[(0, 0, {
+                'product_barcode': 'SC-2024-0007',
+                'product_uom_qty': 1.0,
+                'price_unit': 42.5})]"/>
+        </record>
+
+        <!-- edge case: product without barcode, order line barcode stays empty -->
+        <record id="demo_so_barcode_edge_unlabeled" model="sale.order">
+            <field name="partner_id" ref="base.res_partner_3"/>
+            <field name="date_order">2024-02-03 11:00:00</field>
+            <field name="order_line" model="sale.order.line" eval="[(0, 0, {
+                'product_id': ref('base_product_barcode.demo_barcode_empty_product'),
+                'product_uom_qty': 3.0,
+                'price_unit': 10.0})]"/>
+        </record>
+
+        <!-- sent quotation mixing section line, product_id, scanned barcode and unlabeled product -->
+        <record id="demo_so_barcode_sent_mixed" model="sale.order">
+            <field name="partner_id" ref="base.res_partner_4"/>
+            <field name="date_order">2024-02-04 12:00:00</field>
+            <field name="state">sent</field>
+            <field name="order_line" model="sale.order.line" eval="[
+                (0, 0, {'display_type': 'line_section', 'name': 'Barcode scanned lines'}),
+                (0, 0, {
+                    'product_id': ref('base_product_barcode.demo_barcode_short_product'),
+                    'product_uom_qty': 4.0,
+                    'price_unit': 15.0}),
+                (0, 0, {
+                    'product_barcode': '5901234123457',
+                    'product_uom_qty': 1.0,
+                    'price_unit': 125.0}),
+                (0, 0, {
+                    'product_id': ref('product.product_delivery_01'),
+                    'product_uom_qty': 2.0,
+                    'price_unit': 70.0})
+            ]"/>
+        </record>
+
+        <!-- boundary: empty quotation without any order line -->
+        <record id="demo_so_barcode_empty" model="sale.order">
+            <field name="partner_id" ref="base.res_partner_12"/>
+            <field name="date_order">2024-02-05 13:00:00</field>
+        </record>
+
+        <!-- confirmed sales order exercising the confirmed state branch -->
+        <record id="demo_so_barcode_confirmed" model="sale.order">
+            <field name="partner_id" ref="base.res_partner_1"/>
+            <field name="date_order">2024-02-06 14:00:00</field>
+            <field name="order_line" model="sale.order.line" eval="[(0, 0, {
+                'product_id': ref('base_product_barcode.demo_barcode_alnum_product'),
+                'product_uom_qty': 2.0,
+                'price_unit': 42.5})]"/>
+        </record>
+
+        <function model="sale.order" name="action_confirm" eval="[[ref('demo_so_barcode_confirmed')]]"/>
+    </data>
+</odoo>
