@@ -11,7 +11,6 @@
     """,
 
     'author': "Agung Sepruloh",
-    'website': "https://github.com/agungsepruloh",
     'license': 'AGPL-3',
     'maintainers': ['agungsepruloh'],
 
@@ -30,4 +29,6 @@
     # only loaded in demonstration mode
     'demo': [],
     'images': ['static/description/banner.gif'],
+    'price': 0.0,
+    'currency': 'USD'
 }
