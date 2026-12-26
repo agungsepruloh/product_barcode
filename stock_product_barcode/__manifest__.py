@@ -28,7 +28,7 @@
         'views/stock_move.xml',
     ],
     # only loaded in demonstration mode
-    'demo': [],
+    'demo': ['demo/stock_product_barcode_demo.xml'],
 
     'images': ['static/description/banner.gif'],
     'application': True,

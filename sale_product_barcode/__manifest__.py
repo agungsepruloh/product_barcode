@@ -28,7 +28,7 @@
         'views/sale_order_line.xml',
     ],
     # only loaded in demonstration mode
-    'demo': [],
+    'demo': ['demo/sale_product_barcode_demo.xml'],
 
     'images': ['static/description/banner.gif'],
     'application': True,

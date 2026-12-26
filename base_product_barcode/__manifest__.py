@@ -27,7 +27,7 @@
     'data': [],
 
     # only loaded in demonstration mode
-    'demo': [],
+    'demo': ['demo/base_product_barcode_demo.xml'],
     'images': ['static/description/banner.gif'],
     'price': 0.0,
     'currency': 'USD'

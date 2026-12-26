@@ -28,7 +28,7 @@
         'views/account_move_line.xml',
     ],
     # only loaded in demonstration mode
-    'demo': [],
+    'demo': ['demo/account_product_barcode_demo.xml'],
 
     'images': ['static/description/banner.gif'],
     'application': True,
